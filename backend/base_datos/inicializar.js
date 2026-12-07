@@ -12,6 +12,7 @@ async function inicializarBaseDeDatos() {
     port: entorno.bd.puerto,
     user: entorno.bd.usuario,
     password: entorno.bd.contrasena,
+    allowPublicKeyRetrieval: true,
     multipleStatements: true,
   });
 

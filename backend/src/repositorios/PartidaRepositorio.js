@@ -6,12 +6,17 @@ class PartidaRepositorio {
     this.bd = bd;
   }
 
-  async buscarActivaPorUsuario(usuarioId, conexion = null) {
+  /**
+   * Con `bloquear = true` (y una conexión transaccional) toma un lock de fila (FOR UPDATE),
+   * de modo que dos acciones simultáneas del mismo jugador se ejecuten una detrás de otra.
+   */
+  async buscarActivaPorUsuario(usuarioId, conexion = null, bloquear = false) {
+    const lock = bloquear && conexion ? ' FOR UPDATE' : '';
     const filas = await this.bd.consultar(
       `SELECT * FROM partidas
        WHERE usuario_id = ? AND estado = 'activa'
        ORDER BY id DESC
-       LIMIT 1`,
+       LIMIT 1${lock}`,
       [usuarioId],
       conexion
     );

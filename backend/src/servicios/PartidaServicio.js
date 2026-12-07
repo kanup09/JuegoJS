@@ -27,17 +27,24 @@ class PartidaServicio {
   }
 
   async iniciarOContinuar(usuarioId) {
-    const partidaExistente = await this.partidaRepositorio.buscarActivaPorUsuario(usuarioId);
-    if (partidaExistente) {
-      return this.#construirRespuestaDesdeFila(partidaExistente, [
-        'Retomás tu descenso donde lo dejaste.',
-      ]);
-    }
-
     return this.bd.ejecutarEnTransaccion(async (conexion) => {
-      const usuario = await this.usuarioRepositorio.buscarPorId(usuarioId, conexion);
+      // Lock sobre el usuario: serializa llamadas simultáneas a "nueva" (doble clic, 2 pestañas).
+      const usuario = await this.usuarioRepositorio.buscarPorId(usuarioId, conexion, true);
       if (!usuario) {
         throw new ErrorAplicacion('Errante no encontrado.', 404);
+      }
+
+      const partidaExistente = await this.partidaRepositorio.buscarActivaPorUsuario(
+        usuarioId,
+        conexion
+      );
+      if (partidaExistente) {
+        return this.#construirRespuestaDesdeFila(
+          partidaExistente,
+          ['Retomás tu descenso donde lo dejaste.'],
+          conexion,
+          usuario
+        );
       }
 
       const hpMax = 100 + Number(usuario.mejora_hp) * 15;
@@ -109,7 +116,11 @@ class PartidaServicio {
     }
 
     return this.bd.ejecutarEnTransaccion(async (conexion) => {
-      const filaPartida = await this.partidaRepositorio.buscarActivaPorUsuario(usuarioId, conexion);
+      const filaPartida = await this.partidaRepositorio.buscarActivaPorUsuario(
+        usuarioId,
+        conexion,
+        true
+      );
       if (!filaPartida) {
         throw new ErrorAplicacion('No tenés ninguna partida activa en curso.', 404);
       }
@@ -201,11 +212,14 @@ class PartidaServicio {
       throw new ErrorAplicacion('Las pociones no se equipan; usalas en combate con usar_item.', 400);
     }
 
-    await this.inventarioRepositorio.equiparItem({
-      partidaId: partida.id,
-      inventarioId: registro.id,
-      tipo: registro.tipo,
-    });
+    await this.inventarioRepositorio.equiparItem(
+      {
+        partidaId: partida.id,
+        inventarioId: registro.id,
+        tipo: registro.tipo,
+      },
+      conexion
+    );
 
     return [`Equipás ${registro.nombre} (${registro.tipo}).`];
   }

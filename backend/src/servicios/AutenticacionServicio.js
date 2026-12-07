@@ -17,8 +17,8 @@ class AutenticacionServicio {
     if (nombreLimpio.length < 3 || nombreLimpio.length > 50) {
       throw new ErrorAplicacion('El nombre de errante debe tener entre 3 y 50 caracteres.', 400);
     }
-    if (typeof password !== 'string' || password.length < 6) {
-      throw new ErrorAplicacion('La contraseña debe tener al menos 6 caracteres.', 400);
+    if (typeof password !== 'string' || password.length < 6 || password.length > 72) {
+      throw new ErrorAplicacion('La contraseña debe tener entre 6 y 72 caracteres.', 400);
     }
 
     const existente = await this.usuarioRepositorio.buscarPorUsername(nombreLimpio);
@@ -27,10 +27,18 @@ class AutenticacionServicio {
     }
 
     const passwordHash = await bcrypt.hash(password, 10);
-    const usuario = await this.usuarioRepositorio.crear({
-      username: nombreLimpio,
-      passwordHash,
-    });
+    let usuario;
+    try {
+      usuario = await this.usuarioRepositorio.crear({
+        username: nombreLimpio,
+        passwordHash,
+      });
+    } catch (error) {
+      if (error && error.code === 'ER_DUP_ENTRY') {
+        throw new ErrorAplicacion('Ese nombre ya fue grabado en el abismo. Elegí otro.', 409);
+      }
+      throw error;
+    }
 
     return {
       token: this.#firmarToken(usuario),

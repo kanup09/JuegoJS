@@ -12,6 +12,7 @@ class BaseDeDatos {
       user: configBd.usuario,
       password: configBd.contrasena,
       database: configBd.nombre,
+      allowPublicKeyRetrieval: true,
       waitForConnections: true,
       connectionLimit: 10,
       queueLimit: 0,

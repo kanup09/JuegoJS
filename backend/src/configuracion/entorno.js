@@ -1,5 +1,9 @@
 require('dotenv').config();
 
+if (process.env.NODE_ENV === 'production' && !process.env.JWT_SECRET) {
+  throw new Error('Falta JWT_SECRET: es obligatorio en producción.');
+}
+
 const entorno = {
   puerto: Number(process.env.PORT) || 3000,
   entornoNode: process.env.NODE_ENV || 'development',

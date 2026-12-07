@@ -30,9 +30,10 @@ class UsuarioRepositorio {
     return filas[0] || null;
   }
 
-  async buscarPorId(id, conexion = null) {
+  async buscarPorId(id, conexion = null, bloquear = false) {
+    const lock = bloquear && conexion ? ' FOR UPDATE' : '';
     const filas = await this.bd.consultar(
-      'SELECT * FROM usuarios WHERE id = ? LIMIT 1',
+      `SELECT * FROM usuarios WHERE id = ? LIMIT 1${lock}`,
       [id],
       conexion
     );

@@ -77,7 +77,7 @@ class InventarioRepositorio {
 
   async consumirUnidad({ inventarioId, partidaId }, conexion = null) {
     await this.bd.consultar(
-      'UPDATE inventario_partida SET cantidad = cantidad - 1 WHERE id = ? AND partida_id = ?',
+      'UPDATE inventario_partida SET cantidad = cantidad - 1 WHERE id = ? AND partida_id = ? AND cantidad > 0',
       [inventarioId, partidaId],
       conexion
     );
