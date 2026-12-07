@@ -1,0 +1,40 @@
+.pagina {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.layout {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.columnaPrincipal {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.alertaError {
+  background: var(--sangre-fondo);
+  border: 1px solid var(--sangre);
+  color: #f3b8bc;
+  padding: 0.7rem 0.95rem;
+  border-radius: var(--radio);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.86rem;
+}
+
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}

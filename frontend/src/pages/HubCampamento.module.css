@@ -1,0 +1,423 @@
+.contenedor {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.cabecera {
+  background: var(--bg-piedra);
+  border: 1px solid var(--borde-sutil);
+  border-top: 2px solid var(--oro);
+  border-radius: var(--radio);
+  padding: 1.4rem 1.6rem;
+  box-shadow: var(--sombra-panel);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.identidad {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.llamaInsignia {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radio);
+  background: var(--oro-fondo);
+  border: 1px solid rgba(201, 158, 62, 0.35);
+  color: var(--oro);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 0 10px rgba(201, 158, 62, 0.25));
+}
+
+.etiquetaSantuario {
+  display: block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--texto-ceniza);
+}
+
+.titulo {
+  font-size: 1.45rem;
+  color: var(--texto-hueso);
+}
+
+.indicadores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.statChip {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: var(--radio);
+  background: var(--bg-abismo);
+  border: 1px solid var(--borde-sutil);
+}
+
+.chipEsencia {
+  color: var(--esencia);
+  border-color: rgba(139, 92, 246, 0.35);
+}
+
+.chipPiso {
+  color: var(--oro);
+  border-color: rgba(201, 158, 62, 0.35);
+}
+
+.statEtiqueta {
+  display: block;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--texto-ceniza);
+}
+
+.statValor {
+  font-family: var(--font-mono);
+  font-size: 0.98rem;
+  color: var(--texto-hueso);
+}
+
+.accionesCabecera {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.botonDescender {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--sangre);
+  border: 1px solid var(--sangre-brillo);
+  color: var(--texto-hueso);
+  font-family: var(--font-titulo);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radio);
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.botonDescender:hover:not(:disabled) {
+  background: var(--sangre-brillo);
+}
+
+.botonDescender:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.botonSalir {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--bg-elevado);
+  border: 1px solid var(--borde-sutil);
+  color: var(--texto-ceniza);
+  padding: 0.72rem 0.95rem;
+  border-radius: var(--radio);
+  font-size: 0.85rem;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.botonSalir:hover {
+  color: var(--texto-hueso);
+  border-color: var(--borde-fuerte);
+}
+
+.alertaError {
+  background: var(--sangre-fondo);
+  border: 1px solid var(--sangre);
+  color: #f3b8bc;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radio);
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.88rem;
+}
+
+.seccion {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.seccionTituloFila {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.25rem;
+}
+
+.seccionTituloFila h2 {
+  font-size: 1.15rem;
+  color: var(--texto-hueso);
+}
+
+.iconoOro {
+  color: var(--oro);
+}
+
+.iconoSangre {
+  color: var(--sangre-brillo);
+}
+
+.gridMejoras {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.tarjetaMejora {
+  background: var(--bg-piedra);
+  border: 1px solid var(--borde-sutil);
+  border-radius: var(--radio);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  box-shadow: var(--sombra-panel);
+}
+
+.acento_sangre {
+  border-top: 2px solid var(--sangre);
+}
+
+.acento_esencia {
+  border-top: 2px solid var(--esencia);
+}
+
+.acento_oro {
+  border-top: 2px solid var(--oro);
+}
+
+.mejoraCabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mejoraIcono {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radio);
+  background: var(--bg-elevado);
+  border: 1px solid var(--borde-sutil);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--texto-hueso);
+}
+
+.nivelBadge {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--texto-ceniza);
+  background: var(--bg-abismo);
+  border: 1px solid var(--borde-sutil);
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+}
+
+.mejoraTitulo {
+  font-size: 1.05rem;
+  color: var(--texto-hueso);
+}
+
+.mejoraDescripcion {
+  font-size: 0.86rem;
+  color: var(--texto-ceniza);
+  flex: 1;
+}
+
+.botonMejorar {
+  margin-top: 0.4rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  background: var(--esencia-fondo);
+  border: 1px solid rgba(139, 92, 246, 0.45);
+  color: var(--texto-hueso);
+  padding: 0.65rem 0.9rem;
+  border-radius: var(--radio);
+  font-size: 0.86rem;
+  font-weight: 500;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.botonMejorar:hover:not(:disabled) {
+  background: rgba(139, 92, 246, 0.26);
+  border-color: var(--esencia);
+}
+
+.tablonGrid {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 1.25rem;
+}
+
+.panelTablon {
+  background: var(--bg-piedra);
+  border: 1px solid var(--borde-sutil);
+  border-radius: var(--radio);
+  padding: 1.25rem;
+  box-shadow: var(--sombra-panel);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.estadoVacio {
+  color: var(--texto-apagado);
+  font-size: 0.88rem;
+  padding: 1rem 0;
+}
+
+.listaRanking {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.filaRanking {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.75rem;
+  background: var(--bg-abismo);
+  border: 1px solid var(--borde-sutil);
+  border-radius: var(--radio);
+  font-size: 0.88rem;
+}
+
+.filaPropia {
+  border-color: var(--oro);
+  background: var(--oro-fondo);
+}
+
+.posicion {
+  font-family: var(--font-mono);
+  color: var(--texto-ceniza);
+  font-size: 0.82rem;
+}
+
+.nombreErrante {
+  color: var(--texto-hueso);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pisoAlcanzado {
+  font-family: var(--font-mono);
+  color: var(--oro);
+  font-size: 0.82rem;
+}
+
+.listaTumbas {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.tarjetaTumba {
+  background: var(--bg-abismo);
+  border: 1px solid var(--borde-sutil);
+  border-radius: var(--radio);
+  padding: 0.75rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.tumbaCabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.nombreCaido {
+  color: var(--texto-hueso);
+  font-size: 0.9rem;
+  margin-right: 0.55rem;
+}
+
+.tumbaPiso {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--texto-ceniza);
+}
+
+.tumbaMeta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.poderEspectro {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--texto-ceniza);
+}
+
+.estadoTumba {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  font-size: 0.72rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+
+.tumbaSaqueada {
+  color: var(--texto-apagado);
+  border-color: var(--borde-sutil);
+  background: var(--bg-elevado);
+}
+
+.tumbaIntacta {
+  color: var(--oro);
+  border-color: rgba(201, 158, 62, 0.35);
+  background: var(--oro-fondo);
+}
+
+.epitafio {
+  font-family: var(--font-titulo);
+  font-style: italic;
+  font-size: 0.84rem;
+  color: var(--texto-ceniza);
+}
+
+@media (max-width: 900px) {
+  .gridMejoras {
+    grid-template-columns: 1fr;
+  }
+
+  .tablonGrid {
+    grid-template-columns: 1fr;
+  }
+}

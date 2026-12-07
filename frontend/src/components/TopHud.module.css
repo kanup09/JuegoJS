@@ -1,0 +1,121 @@
+.hud {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(18, 18, 22, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--borde-sutil);
+  padding: 0.75rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
+}
+
+.bloquePiso {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--bg-abismo);
+  border: 1px solid var(--borde-sutil);
+  padding: 0.42rem 0.8rem;
+  border-radius: var(--radio);
+}
+
+.iconoPiso {
+  color: var(--oro);
+}
+
+.pisoTexto {
+  font-family: var(--font-titulo);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--texto-hueso);
+}
+
+.bloqueVida {
+  flex: 1;
+  min-width: 170px;
+  max-width: 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.vidaEtiqueta {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--texto-hueso);
+}
+
+.iconoCorazon {
+  color: var(--sangre-brillo);
+}
+
+.barraFondo {
+  height: 9px;
+  background: var(--bg-abismo);
+  border: 1px solid var(--borde-sutil);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.barraRelleno {
+  height: 100%;
+  background: linear-gradient(90deg, var(--sangre), var(--sangre-brillo));
+  transition: width 0.25s ease;
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.statItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  background: var(--bg-elevado);
+  border: 1px solid var(--borde-sutil);
+  border-radius: var(--radio);
+  padding: 0.38rem 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--texto-hueso);
+}
+
+.iconoAtaque {
+  color: var(--sangre-brillo);
+}
+
+.iconoDefensa {
+  color: var(--rar-raro);
+}
+
+.iconoOro {
+  color: var(--oro);
+}
+
+.botonMochila {
+  display: none;
+  align-items: center;
+  gap: 0.45rem;
+  background: var(--bg-elevado);
+  border: 1px solid var(--borde-fuerte);
+  color: var(--texto-hueso);
+  padding: 0.45rem 0.8rem;
+  border-radius: var(--radio);
+  font-size: 0.84rem;
+}
+
+@media (max-width: 960px) {
+  .botonMochila {
+    display: inline-flex;
+  }
+}

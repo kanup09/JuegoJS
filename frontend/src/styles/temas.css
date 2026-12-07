@@ -1,0 +1,78 @@
+:root {
+  /* Fondos */
+  --bg-abismo: #09090b;
+  --bg-piedra: #121216;
+  --bg-elevado: #191920;
+  --bg-hover: #22222b;
+
+  /* Bordes */
+  --borde-sutil: #272732;
+  --borde-fuerte: #3b3b4a;
+
+  /* Textos */
+  --texto-hueso: #e6e1d6;
+  --texto-ceniza: #979184;
+  --texto-apagado: #5e5a52;
+
+  /* Acentos temáticos */
+  --sangre: #a61c24;
+  --sangre-brillo: #cf2933;
+  --sangre-fondo: rgba(166, 28, 36, 0.14);
+  --oro: #c99e3e;
+  --oro-fondo: rgba(201, 158, 62, 0.12);
+  --esencia: #8b5cf6;
+  --esencia-fondo: rgba(139, 92, 246, 0.14);
+  --alivio: #2e8b57;
+
+  /* Rarezas de ítems */
+  --rar-comun: #9ca3af;
+  --rar-raro: #38bdf8;
+  --rar-maldito: #e11d48;
+
+  /* Fuentes */
+  --font-titulo: 'Cinzel', Georgia, serif;
+  --font-cuerpo: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Geometría */
+  --radio: 6px;
+  --sombra-panel: 0 12px 32px rgba(0, 0, 0, 0.65);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-abismo);
+  color: var(--texto-hueso);
+  font-family: var(--font-cuerpo);
+  line-height: 1.5;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  background-image: radial-gradient(circle at 50% 0%, #17141c 0%, var(--bg-abismo) 70%);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-titulo);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+button, input, textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

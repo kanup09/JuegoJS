@@ -1,0 +1,80 @@
+.cubierta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.75rem;
+}
+
+.botonAccion {
+  background: var(--bg-elevado);
+  border: 1px solid var(--borde-sutil);
+  border-radius: var(--radio);
+  padding: 0.85rem 1rem;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.55rem;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.botonAccion:hover:not(:disabled) {
+  background: var(--bg-hover);
+  transform: translateY(-1px);
+}
+
+.botonAccion:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.etiquetaPrincipal {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--texto-hueso);
+}
+
+.badgeRiesgo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.riesgo_ninguno {
+  border-left: 3px solid var(--alivio);
+}
+
+.riesgo_ninguno .badgeRiesgo {
+  color: #6ee7b7;
+}
+
+.riesgo_bajo {
+  border-left: 3px solid var(--rar-raro);
+}
+
+.riesgo_bajo .badgeRiesgo {
+  color: var(--rar-raro);
+}
+
+.riesgo_medio {
+  border-left: 3px solid var(--oro);
+}
+
+.riesgo_medio .badgeRiesgo {
+  color: var(--oro);
+}
+
+.riesgo_alto {
+  border-left: 3px solid var(--sangre-brillo);
+}
+
+.riesgo_alto:hover:not(:disabled) {
+  border-color: var(--sangre-brillo);
+  background: var(--sangre-fondo);
+}
+
+.riesgo_alto .badgeRiesgo {
+  color: #fda4af;
+}

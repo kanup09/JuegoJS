@@ -1,0 +1,322 @@
+.escenario {
+  background: var(--bg-piedra);
+  border: 1px solid var(--borde-sutil);
+  border-radius: var(--radio);
+  padding: 1.5rem;
+  box-shadow: var(--sombra-panel);
+}
+
+.tipo_combate {
+  border-top: 2px solid var(--sangre);
+}
+
+.tipo_tumba {
+  border-top: 2px solid var(--texto-ceniza);
+}
+
+.tipo_evento {
+  border-top: 2px solid var(--esencia);
+}
+
+.tipo_mercader {
+  border-top: 2px solid var(--oro);
+}
+
+.contenidoSala {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.cabeceraSala {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.badgeTipo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  width: fit-content;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--texto-ceniza);
+  background: var(--bg-abismo);
+  border: 1px solid var(--borde-sutil);
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+}
+
+.badgeEspectro {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #ddd6fe;
+  background: var(--esencia-fondo);
+  border: 1px solid rgba(139, 92, 246, 0.5);
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+}
+
+.badgeTumba {
+  color: var(--texto-hueso);
+}
+
+.badgeMercader {
+  color: var(--oro);
+  border-color: rgba(201, 158, 62, 0.35);
+}
+
+.tituloSala {
+  font-size: 1.4rem;
+  color: var(--texto-hueso);
+}
+
+.descripcionSala {
+  font-size: 0.94rem;
+  color: var(--texto-ceniza);
+  line-height: 1.55;
+}
+
+/* Combate */
+.tarjetaEnemigo {
+  background: var(--bg-abismo);
+  border: 1px solid var(--borde-sutil);
+  border-radius: var(--radio);
+  padding: 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.enemigoTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.enemigoNombre {
+  font-family: var(--font-titulo);
+  font-size: 1.05rem;
+  color: var(--texto-hueso);
+}
+
+.enemigoHpTexto {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  color: #fda4af;
+}
+
+.barraEnemigoFondo {
+  height: 11px;
+  background: var(--bg-piedra);
+  border: 1px solid var(--borde-sutil);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.barraEnemigoRelleno {
+  height: 100%;
+  background: linear-gradient(90deg, #7f1d1d, var(--sangre-brillo));
+  transition: width 0.25s ease;
+}
+
+.enemigoStats {
+  display: flex;
+  gap: 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--texto-ceniza);
+}
+
+.enemigoStats span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* Tumba */
+.lapida {
+  background: linear-gradient(180deg, #17171d 0%, #0e0e12 100%);
+  border: 1px solid var(--borde-fuerte);
+  border-radius: var(--radio) var(--radio) 4px 4px;
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.lapidaCabecera {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--borde-sutil);
+}
+
+.lapidaNombre {
+  font-family: var(--font-titulo);
+  font-size: 1.05rem;
+  color: var(--texto-hueso);
+}
+
+.lapidaPoder {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--esencia);
+}
+
+.lapidaEpitafio {
+  font-family: var(--font-titulo);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--texto-hueso);
+  padding: 0.4rem 0;
+  text-align: center;
+}
+
+.botinTumba {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 0.85rem;
+  background: var(--bg-piedra);
+  border: 1px solid var(--borde-sutil);
+  border-radius: var(--radio);
+  font-size: 0.86rem;
+}
+
+.sinBotin {
+  font-size: 0.84rem;
+  color: var(--texto-apagado);
+  text-align: center;
+}
+
+/* Evento */
+.eventoCentro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.65rem;
+  padding: 0.75rem 0.5rem;
+}
+
+.eventoEmblema {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--borde-fuerte);
+  margin-bottom: 0.25rem;
+}
+
+.eventoAltar {
+  color: var(--sangre-brillo);
+  background: var(--sangre-fondo);
+  border-color: rgba(166, 28, 36, 0.5);
+}
+
+.eventoCofre {
+  color: var(--oro);
+  background: var(--oro-fondo);
+  border-color: rgba(201, 158, 62, 0.45);
+}
+
+.eventoFuente {
+  color: var(--rar-raro);
+  background: rgba(56, 189, 248, 0.12);
+  border-color: rgba(56, 189, 248, 0.4);
+}
+
+.eventoDefault {
+  color: var(--esencia);
+  background: var(--esencia-fondo);
+  border-color: rgba(139, 92, 246, 0.45);
+}
+
+/* Mercader */
+.listaMercader {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.ofertaItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: var(--bg-abismo);
+  border: 1px solid var(--borde-sutil);
+  border-left: 3px solid var(--rar-comun);
+  border-radius: var(--radio);
+  padding: 0.75rem 0.95rem;
+}
+
+.ofertaVendida {
+  opacity: 0.5;
+}
+
+.ofertaNombre {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--texto-hueso);
+}
+
+.ofertaDetalle {
+  font-size: 0.78rem;
+  color: var(--texto-ceniza);
+}
+
+.ofertaPrecio {
+  flex-shrink: 0;
+}
+
+.precioOro {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  color: var(--oro);
+}
+
+.etiquetaVendido {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  color: var(--texto-apagado);
+}
+
+/* Rarezas */
+.rar_comun {
+  border-left-color: var(--rar-comun);
+  color: var(--rar-comun);
+}
+
+.rar_raro {
+  border-left-color: var(--rar-raro);
+  color: var(--rar-raro);
+}
+
+.rar_maldito {
+  border-left-color: var(--rar-maldito);
+  color: var(--rar-maldito);
+}
